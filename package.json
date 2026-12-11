@@ -1,0 +1,9 @@
+{
+  "name": "new-gurukulam-portal",
+  "version": "1.0.0",
+  "description": "Smart Learning Portal with live multi-user admin sync",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

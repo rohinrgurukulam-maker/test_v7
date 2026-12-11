@@ -1,0 +1,190 @@
+{
+  "updatedAt": 0,
+  "config": {
+    "brandName": "New GURUKULAM",
+    "logoUrl": "",
+    "homeHoloImage": "",
+    "homeVideoDark": "",
+    "homeVideoLight": "",
+    "welcomePoster": "",
+    "cloudSyncUrl": "",
+    "cloudSyncKey": "",
+    "heroTickerText": "Admissions Open for 2026–27 Academic Batches • Interactive 3D Models, Mind Maps & AI Syllabus Tutor Available • Call +91 8129567800",
+    "updatesTickerText": "Latest Updates: New chapter notes, flashcards & quizzes added weekly • Class 10 English & Malayalam Medium hubs active • Try Pomodoro & Eisenhower Matrix in Extras",
+    "locationCoords": {
+      "lat": "10.701390",
+      "lng": "76.740577",
+      "dmsLat": "N 10° 42' 5.003''",
+      "dmsLng": "E 76° 44' 26.078''"
+    },
+    "googleForm": {
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSfCldvPEjN1H7QEv8d69e6k1Ou0CkgczZZCUz8lF46lzI4cFw/viewform?usp=publish-editor",
+      "entryName": "",
+      "entryEmail": "",
+      "entryPhone": "",
+      "entryDistrict": "",
+      "entryCourse": ""
+    },
+    "uiTexts": {
+      "homeBadge": "Smart Interactive Learning",
+      "homeHeadline": "Learn Smarter. Grow Beyond Limits.",
+      "homeSubtext": "Structured lessons, interactive tools, and guided practice for every learner.",
+      "startNowBtn": "Start Now",
+      "quickStartClass10Btn": "Quick Start - Class 10",
+      "classesTitle": "Academic Classes",
+      "classesSubtitle": "Select a class level to proceed to language medium selection.",
+      "selectMediumBtn": "Select Medium",
+      "backToClassesBtn": "Back to Classes",
+      "selectSubjectBtn": "View Subjects",
+      "backToMediumsBtn": "Back to Mediums",
+      "viewChaptersBtn": "View Chapters",
+      "backToSubjectsBtn": "Back to Subjects",
+      "openChapterHubBtn": "Open Chapter Hub",
+      "quizCompletedTitle": "Quiz Completed",
+      "retryQuizBtn": "Retry Quiz",
+      "submitQuizBtn": "Submit Assessment",
+      "searchPlaceholder": "Search rows...",
+      "aiChatTitle": "Chapter Syllabus AI Tutor",
+      "aiChatSubtitle": "Ask anything about this chapter's concepts, formulas, and topics",
+      "aiChatPlaceholder": "Ask your tutor a question about this chapter...",
+      "aboutBadge": "About Us",
+      "aboutTitle": "About New GURUKULAM",
+      "aboutDescription": "New GURUKULAM is a modern smart learning portal designed to make structured academic lessons, visual tools, and guided self-practice accessible on every device.",
+      "aboutMissionTitle": "Our Mission",
+      "aboutMissionText": "Empowering learners with organized chapter hubs covering audio lectures, video overviews, notes, flashcards, mind maps, quizzes, 3D models, and focused study tools.",
+      "aboutPhone": "+91 8129567800",
+      "aboutEmail": "newgurukulam@gmail.com",
+      "aboutLocation": "N 10° 42' 5.003'', E 76° 44' 26.078'' (10.701390, 76.740577)"
+    }
+  },
+  "classes": [
+    {
+      "id": "cls-10",
+      "name": "Class 10",
+      "description": "Secondary Education Level Curriculum",
+      "imageUrl": "",
+      "mediums": [
+        {
+          "id": "med-en",
+          "name": "English Medium",
+          "code": "ENG",
+          "icon": "fa-language",
+          "imageUrl": "",
+          "subjects": [
+            {
+              "id": "sbj-phy",
+              "name": "Physics",
+              "code": "PHY10",
+              "description": "General Physics Concepts & Mechanics",
+              "icon": "fa-bolt",
+              "imageUrl": "",
+              "chapters": [
+                {
+                  "id": "ch-optics",
+                  "name": "Optics & Light Reflection",
+                  "description": "Laws of reflection, spherical mirrors, refraction, Snell's law, and optical instruments.",
+                  "resources": {
+                    "audio": [
+                      {
+                        "id": "aud-1",
+                        "title": "Optics Core Lecture",
+                        "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+                        "type": "audio/mp3",
+                        "content": "Introduction to Reflection & Spherical Mirror Laws."
+                      }
+                    ],
+                    "video": [
+                      {
+                        "id": "vid-1",
+                        "title": "Spherical Mirrors & Ray Diagrams",
+                        "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+                        "type": "video/mp4",
+                        "content": "Ray tracing tutorial for concave and convex mirrors."
+                      }
+                    ],
+                    "notes": [
+                      {
+                        "id": "not-1",
+                        "title": "Comprehensive Optics Notes",
+                        "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+                        "content": "### Optics Standard Formulas\n1. Mirror Formula: 1/f = 1/v + 1/u\n2. Magnification: m = -v/u\n3. Snell's Law: n1 * sin(i) = n2 * sin(r)"
+                      }
+                    ],
+                    "flashcards": [
+                      {
+                        "id": "fc-1",
+                        "q": "What is the unit of power of a lens?",
+                        "a": "Diopter (D)"
+                      },
+                      {
+                        "id": "fc-2",
+                        "q": "What is the mirror formula?",
+                        "a": "1/f = 1/v + 1/u"
+                      }
+                    ],
+                    "slides": [
+                      {
+                        "id": "sld-1",
+                        "title": "Optics Slide Deck Part 1",
+                        "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+                        "type": "pdf",
+                        "content": "Presentation deck covering mirror ray diagrams."
+                      }
+                    ],
+                    "mindmap": {
+                      "name": "Optics & Light",
+                      "children": [
+                        {
+                          "name": "Reflection",
+                          "color": "#0284c7",
+                          "children": [
+                            { "name": "Concave Mirrors" },
+                            { "name": "Convex Mirrors" }
+                          ]
+                        },
+                        {
+                          "name": "Refraction",
+                          "color": "#10b981",
+                          "children": [
+                            { "name": "Snell's Law" },
+                            { "name": "Lenses & Power" }
+                          ]
+                        }
+                      ]
+                    },
+                    "quiz": [
+                      {
+                        "id": "qz-1",
+                        "question": "What is the SI unit of power of a lens?",
+                        "options": ["Diopter", "Meter", "Watt", "Joule"],
+                        "answer": 0
+                      }
+                    ],
+                    "infographic": [
+                      {
+                        "id": "inf-1",
+                        "title": "Ray Diagram Cheat Sheet",
+                        "url": "https://placehold.co/1200x800/0284c7/ffffff?text=Optics",
+                        "type": "image/png"
+                      }
+                    ],
+                    "datatable": [
+                      {
+                        "id": "dt-1",
+                        "columns": ["Medium", "Refractive Index (n)", "Speed of Light (km/s)"],
+                        "rows": [
+                          ["Vacuum", "1.00", "300,000"],
+                          ["Air", "1.0003", "299,700"]
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

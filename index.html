@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New GURUKULAM – Learning Portal</title>
+  <meta name="description" content="New GURUKULAM – Learning Portal offers structured academic classes, multi-medium courses, audio and video lectures, PDF notes, interactive 3D models, NotebookLM-style mind maps, flashcards, quizzes, AI syllabus tutor, and Pomodoro study tools." />
+  <meta name="keywords" content="New GURUKULAM, Learning Portal, online learning portal, study materials, academic classes, interactive mind map, 3D learning models, flashcards, quizzes, AI tutor, video lectures, Pomodoro study timer" />
+  <meta name="author" content="New GURUKULAM" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="New GURUKULAM – Learning Portal" />
+  <meta property="og:description" content="Structured academic classes, 10-in-1 chapter hubs, interactive mind maps, 3D learning objects, quizzes, and AI study support on any device." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="New GURUKULAM – Learning Portal" />
+  <meta name="twitter:description" content="Structured lessons, interactive mind maps, 3D models, flashcards, quizzes, and guided practice for every learner." />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "New GURUKULAM – Learning Portal",
+      "description": "Smart learning portal with structured classes, multi-language medium courses, audio & video overviews, PDF notes, interactive flashcards, mind maps, 3D object studio, quizzes, and syllabus AI tutor.",
+      "telephone": "+91 8129567800",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Kerala",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 10.701390,
+        "longitude": 76.740577
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Academic Learning Facilities",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Audio & Video Chapter Lectures" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Interactive Mind Maps & 3D Object Studio" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Flashcards, Quizzes & AI Syllabus Tutor" } }
+        ]
+      }
+    }
+  </script>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('newgurukulam_theme'); } catch (e) {}
+      var isDark = (saved === 'dark' || saved === 'light')
+        ? saved === 'dark'
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', Boolean(isDark));
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 relative overflow-x-clip">
+
+  <!-- WELCOME IMAGE POP-UP MODAL -->
+  <div id="welcome-popup" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 transition-opacity duration-300">
+    <div class="relative max-w-md w-full rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-white dark:bg-slate-900">
+      <button id="close-popup-btn" aria-label="Close" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center text-lg font-bold transition-transform hover:scale-110 cursor-pointer">
+        &times;
+      </button>
+      <img id="welcome-popup-img" src="" alt="New Gurukulam Announcement" class="w-full h-auto max-h-[75vh] object-contain block mx-auto" />
+      <div class="w-full h-1 bg-slate-200 dark:bg-slate-800">
+        <div id="popup-progress" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 w-full transition-all duration-[5000ms] ease-linear"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme-Aware Background Layer Manager -->
+  <div class="fixed inset-0 pointer-events-none z-[-1]" id="bg-container">
+    <canvas class="block w-full h-full" id="galaxy-canvas"></canvas>
+  </div>
+
+  <!-- Top Navigation Header & Admin Bar -->
+  <header id="main-header" class="liquid-glass-header">
+    <div id="admin-bar" class="hidden bg-amber-400/85 backdrop-blur-md border-b border-amber-300/50 text-slate-950 font-semibold px-4 py-1.5 text-xs sm:text-sm flex flex-wrap justify-between items-center gap-2 shadow-inner">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-user-shield text-base"></i>
+        <span><strong>Admin Mode Active</strong></span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <input type="file" id="popup-file-input" accept="image/*" class="hidden" onchange="handlePosterUpload(event)" />
+        <button onclick="document.getElementById('popup-file-input').click()" class="bg-indigo-700 hover:bg-indigo-800 text-white px-2.5 py-1 rounded text-xs transition flex items-center gap-1 cursor-pointer">
+          <i class="fa-solid fa-image"></i> <span id="upload-popup-label">Upload Pop-Up Poster</span>
+        </button>
+        <button onclick="setPosterByUrl()" class="bg-sky-700 hover:bg-sky-800 text-white px-2.5 py-1 rounded text-xs transition flex items-center gap-1 cursor-pointer">
+          <i class="fa-solid fa-link"></i> Poster Link
+        </button>
+        <button id="preview-popup-btn" onclick="previewWelcomePoster()" class="hidden bg-slate-800 hover:bg-slate-900 text-white px-2.5 py-1 rounded text-xs transition cursor-pointer">
+          <i class="fa-solid fa-eye"></i> Preview
+        </button>
+        <button id="delete-popup-btn" onclick="deleteWelcomePoster()" class="hidden bg-rose-700 hover:bg-rose-800 text-white px-2.5 py-1 rounded text-xs transition cursor-pointer">
+          <i class="fa-solid fa-trash"></i> Delete Poster
+        </button>
+
+        <span class="opacity-40">|</span>
+
+        <input type="file" id="home-holo-file-input" accept="image/*" class="hidden" onchange="handleHomeHoloImageUpload(event)" />
+        <button onclick="document.getElementById('home-holo-file-input').click()" class="bg-violet-700 hover:bg-violet-800 text-white px-2.5 py-1 rounded text-xs transition flex items-center gap-1 cursor-pointer">
+          <i class="fa-solid fa-wand-sparkles"></i> HoloCard Image
+        </button>
+        <button onclick="setHomeHoloImageByUrl()" class="bg-purple-700 hover:bg-purple-800 text-white px-2.5 py-1 rounded text-xs transition flex items-center gap-1 cursor-pointer">
+          <i class="fa-solid fa-link"></i> HoloCard URL
+        </button>
+        <button id="remove-holo-img-btn" onclick="removeHomeHoloImage()" class="hidden bg-rose-800 hover:bg-rose-900 text-white px-2.5 py-1 rounded text-xs transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i> Clear HoloImg
+        </button>
+
+        <input type="file" id="home-video-dark-file" accept="video/*" class="hidden" onchange="handleHomeVideoFileUpload(event, 'dark')" />
+        <input type="file" id="home-video-light-file" accept="video/*" class="hidden" onchange="handleHomeVideoFileUpload(event, 'light')" />
+        <button onclick="openModal('editHomeVideos')" class="bg-emerald-700 hover:bg-emerald-800 text-white px-2.5 py-1 rounded text-xs transition flex items-center gap-1 cursor-pointer">
+          <i class="fa-solid fa-film"></i> Home BG Videos
+        </button>
+
+        <span class="opacity-40">|</span>
+
+        <button id="sync-status-btn" onclick="openModal('syncSettings')" class="bg-emerald-800 hover:bg-emerald-900 text-white px-2.5 py-1 rounded text-xs transition flex items-center gap-1 cursor-pointer" title="Configure multi-user sync or export portal data">
+          <i class="fa-solid fa-cloud-arrow-up"></i> <span id="sync-status-label">Sync</span>
+        </button>
+        <button id="bg-toggle-btn" onclick="toggleBackground()" class="bg-slate-900/20 hover:bg-slate-900/30 text-slate-950 px-2.5 py-1 rounded text-xs transition cursor-pointer">
+          BG: <span id="bg-status" class="font-bold">ON</span>
+        </button>
+        <button onclick="openModal('editTickers')" class="bg-sky-800 hover:bg-sky-900 text-white px-2.5 py-1 rounded text-xs transition flex items-center gap-1 cursor-pointer">
+          <i class="fa-solid fa-bullhorn"></i> Moving Bars
+        </button>
+        <button onclick="openModal('editGlobalConfig')" class="bg-slate-900 text-white px-2.5 py-1 rounded text-xs transition hover:bg-slate-800">
+          <i class="fa-solid fa-pen-to-square"></i> Edit Global Texts & Logo
+        </button>
+        <button onclick="resetToDefaults()" class="bg-amber-700 hover:bg-amber-800 text-white px-2.5 py-1 rounded text-xs transition">Reset All</button>
+        <button onclick="logoutAdmin()" class="bg-slate-900 text-white px-2.5 py-1 rounded-md hover:bg-slate-800 transition text-xs flex items-center gap-1">
+          <i class="fa-solid fa-right-from-bracket"></i> Exit Admin
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 min-h-[4.5rem] py-1.5">
+        <div onclick="scrollToSection('home-section')" class="flex items-center gap-3 cursor-pointer group">
+          <div id="header-logo-container" class="flex items-center justify-center bg-transparent shrink-0">
+            <div id="header-logo-icon-wrap" class="w-11 h-11 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:scale-105 transition">
+              <i id="header-logo-icon" class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <img id="header-logo-img" src="" class="h-14 sm:h-16 w-auto max-w-[260px] object-contain bg-transparent hidden" alt="Logo">
+          </div>
+          <span id="app-brand-title" class="text-sm sm:text-base font-bold bg-gradient-to-r from-brand-600 to-indigo-500 bg-clip-text text-transparent leading-tight">New GURUKULAM – Learning Portal</span>
+        </div>
+
+        <nav id="breadcrumb" aria-label="Page sections" class="liquid-glass-track order-3 md:order-2 w-full md:w-auto flex items-center justify-center gap-1 p-1 rounded-2xl">
+          <!-- Dynamic Section Links -->
+        </nav>
+
+        <div class="order-2 md:order-3 flex items-center gap-2 sm:gap-3 relative">
+          <button onclick="toggleTheme()" class="liquid-glass-pill p-2.5 rounded-xl text-slate-700 dark:text-slate-200 cursor-pointer" title="Toggle Theme" aria-label="Toggle Theme">
+            <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+          </button>
+
+          <div id="top-right-menu-wrap" class="relative">
+            <button id="top-right-menu-btn" type="button" onclick="toggleTopRightMenu(event)" aria-haspopup="true" aria-expanded="false" class="liquid-glass-pill px-3 py-2 rounded-xl text-slate-800 dark:text-slate-100 font-medium text-xs sm:text-sm flex items-center gap-2 btn-3d cursor-pointer">
+              <i class="fa-solid fa-sliders text-brand-500"></i>
+              <span class="hidden sm:inline">Menu</span>
+              <span id="admin-active-dot" class="hidden w-2 h-2 rounded-full bg-amber-400"></span>
+              <i id="top-right-menu-chevron" class="fa-solid fa-chevron-down text-[10px] opacity-70 transition-transform duration-200"></i>
+            </button>
+
+            <div id="top-right-menu-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl p-2 shadow-2xl border border-slate-200/80 dark:border-white/15 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl z-50 space-y-1">
+              <button type="button" onclick="toggleCursorMode()" id="cursor-toggle-btn" class="w-full px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/10 transition flex items-center justify-between cursor-pointer">
+                <span class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-wand-magic-sparkles text-brand-500 w-4 text-center"></i>
+                  <span>Splash Effect</span>
+                </span>
+                <span id="cursor-mode-label" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Off</span>
+              </button>
+
+              <div class="h-px bg-slate-200/70 dark:bg-white/10 my-1"></div>
+
+              <div id="admin-auth-btn">
+                <button type="button" onclick="openAdminModal(); closeTopRightMenu();" class="w-full px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-brand-500 hover:text-white transition flex items-center gap-2.5 cursor-pointer">
+                  <i id="admin-btn-icon" class="fa-solid fa-lock text-amber-500 w-4 text-center"></i>
+                  <span id="admin-btn-text">Admin Login</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Area (Full vertical scroll enabled) -->
+  <main id="app-content" class="flex-grow w-full overflow-visible">
+    <!-- Rendered dynamically -->
+  </main>
+
+  <!-- Persistent Details Inquiry Form & Global Footer (Visible on Every Page/Tab) -->
+  <div id="global-bottom-sections" class="w-full"></div>
+
+  <!-- Dynamic Modal Form -->
+  <div id="action-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 relative max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-100 dark:border-slate-700">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">Modal Title</h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+      <form id="modal-form" onsubmit="handleModalSubmit(event)" class="space-y-4 overflow-y-auto pr-1 flex-grow">
+        <div id="modal-fields" class="space-y-4">
+          <!-- Inputs dynamically populated -->
+        </div>
+        <div class="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-700 mt-auto">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium text-xs">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium text-xs shadow-md btn-3d">Save / Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Login Security Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
+      <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-200">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 bg-amber-500/10 text-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Admin Authentication</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Enter passcode to unlock universal text editing</p>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <input type="password" id="admin-password-input" placeholder="Passcode" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-center font-mono text-lg tracking-widest outline-none focus:ring-2 focus:ring-amber-500" />
+          <p id="admin-login-error" class="text-red-500 text-xs mt-1.5 hidden text-center font-medium">Invalid passcode. Please try again.</p>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm shadow-md btn-3d">
+          Verify & Unlock
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- File Lightbox Overlay -->
+  <div id="file-lightbox" class="fixed inset-0 z-50 bg-black/90 hidden flex items-center justify-center p-4">
+    <div class="relative max-w-5xl w-full h-[85vh] bg-slate-900 rounded-2xl p-4 flex flex-col items-center">
+      <button onclick="closeLightbox()" class="absolute top-3 right-4 text-white hover:text-slate-300 text-xl z-20 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      <div id="lightbox-container" class="w-full h-full flex items-center justify-center overflow-hidden rounded-xl">
+        <!-- Preview Content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Pomodoro Mini Widget (Visible when Pomodoro is turned on) -->
+  <div id="pomodoro-floating-widget" class="hidden fixed bottom-5 left-5 z-40 rounded-2xl px-4 py-2.5 shadow-2xl border border-slate-200/80 dark:border-white/15 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl flex items-center gap-3 transition-all duration-200">
+    <button type="button" onclick="openPomodoroFromFloat()" class="flex items-center gap-2.5 text-left cursor-pointer group" title="Open Pomodoro Timer">
+      <span id="pomo-float-dot" class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-pulse shrink-0"></span>
+      <div>
+        <div id="pomo-float-mode" class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 leading-none">Focus</div>
+        <div id="pomo-float-time" class="text-lg font-black tabular-nums text-slate-900 dark:text-white leading-tight group-hover:text-brand-500 transition-colors">25:00</div>
+      </div>
+    </button>
+    <div class="flex items-center gap-1 pl-1 border-l border-slate-200 dark:border-slate-700">
+      <button id="pomo-float-toggle-btn" type="button" onclick="togglePomodoroTimer()" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white text-slate-700 dark:text-slate-200 flex items-center justify-center text-xs transition cursor-pointer" title="Pause / Resume" aria-label="Pause or Resume Pomodoro">
+        <i class="fa-solid fa-pause"></i>
+      </button>
+      <button id="pomo-float-close-btn" type="button" onclick="closePomodoroFloat()" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500 hover:text-white text-slate-500 dark:text-slate-300 flex items-center justify-center text-xs transition cursor-pointer" title="Close Floating Timer" aria-label="Close Floating Timer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Bottom-Right Contact & WhatsApp Action Buttons -->
+  <div id="floating-contact-actions" class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <a href="tel:+918129567800" aria-label="Call +91 8129567800" title="Call +91 8129567800" class="fab-contact-btn group relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-xl flex items-center justify-center text-lg sm:text-xl transition-transform duration-200 hover:scale-110 active:scale-95">
+      <i class="fa-solid fa-phone"></i>
+      <span class="fab-tooltip pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute right-16 px-2.5 py-1 rounded-lg bg-slate-900/95 text-white text-xs font-semibold whitespace-nowrap shadow-lg border border-white/10">
+        Call +91 8129567800
+      </span>
+    </a>
+    <a href="https://wa.me/918129567800" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp +91 8129567800" title="WhatsApp +91 8129567800" class="fab-contact-btn group relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-emerald-500 to-green-600 text-white shadow-xl flex items-center justify-center text-2xl transition-transform duration-200 hover:scale-110 active:scale-95">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span class="fab-tooltip pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute right-16 px-2.5 py-1 rounded-lg bg-slate-900/95 text-white text-xs font-semibold whitespace-nowrap shadow-lg border border-white/10">
+        WhatsApp +91 8129567800
+      </span>
+    </a>
+  </div>
+
+  <!-- Splash Cursor Background Layer -->
+  <div class="splash-cursor" id="splash-cursor-root">
+    <canvas class="splash-cursor__canvas" id="splash-cursor-canvas" style="opacity: 0;"></canvas>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/DRACOLoader.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/OBJLoader.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/STLLoader.js" defer></script>
+  <script src="portal.js" defer></script>
+</body>
+</html>
